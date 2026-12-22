@@ -3,7 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>💎 Farkı Bul</title>
+    <title>Farkı Bul: Çıkarma Oyunu | MatFabe</title>
+    <meta name="description" content="Farkı Bul: 10'dan 1'e kadar sayılarla negatifsiz çıkarma işlemlerini hızlı ve eğlenerek öğreten ücretsiz matematik oyunu. Hemen oyna!">
+    <link rel="canonical" href="https://www.matfabe.com/oyunlar/farki-bul">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:site_name" content="MatFabe">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Farkı Bul: Çıkarma Oyunu | MatFabe">
+    <meta property="og:description" content="Farkı Bul: 10'dan 1'e kadar sayılarla negatifsiz çıkarma işlemlerini hızlı ve eğlenerek öğreten ücretsiz matematik oyunu. Hemen oyna!">
+    <meta property="og:url" content="https://www.matfabe.com/oyunlar/farki-bul">
+    <meta property="og:image" content="https://www.matfabe.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         * { 
             box-sizing: border-box; 
@@ -149,8 +160,9 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 5px 0;
-            min-height: 270px; 
+            justify-content: center;
+            padding: 6px 0;
+            min-height: 225px; 
         }
 
         .game-area {
@@ -164,32 +176,20 @@
             gap: 12px;
         }
 
-        /* --- YATAY DENKLEM KARTI VE ETİKET TASARIMI --- */
+        /* --- YATAY DENKLEM KARTI TASARIMI --- */
         .bond-scene {
             position: relative;
             width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 16px;
+            gap: 18px;
             animation: fadeIn 0.35s ease-in-out;
         }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: scale(0.95); }
             to { opacity: 1; transform: scale(1); }
-        }
-
-        .group-pill {
-            display: inline-block;
-            background: #eef7ff;
-            color: #2980b9;
-            border: 2px solid #bce0fd;
-            padding: 7px 24px;
-            border-radius: 999px;
-            font-size: 19px;
-            font-weight: 900;
-            letter-spacing: 0.2px;
         }
 
         .equation-card {
@@ -475,7 +475,7 @@
 
 <!-- GİRİŞ EKRANI -->
 <div id="start-screen" class="container wide-container">
-    <a href="https://matfabe.com/oyunlar/#farki-bul" class="btn-redirect-main">×</a>
+    <a href="/oyunlar#farki-bul" class="btn-redirect-main">×</a>
     <h1>💎 Farkı Bul</h1>
     <p class="level-subtitle">10'dan 1'e Kadar Sayılarla Hızlı Çıkarma İşlemleri Yapmaya Hazır mısın?<br>Hemen Başla!</p>
     
@@ -569,7 +569,7 @@
             <button class="btn-modal-end" onclick="confirmEndGame()">Bu oyunu<br>BİTİR</button>
             <button class="btn-modal-continue" onclick="cancelEndGame()">Bu Oyuna<br>DEVAM ET</button>
         </div>
-        <a href="https://matfabe.com/oyunlar" class="btn-modal-all-games">Tüm Oyunları<br>Göster</a>
+        <a href="/oyunlar" class="btn-modal-all-games">Tüm Oyunları<br>Göster</a>
     </div>
 </div>
 
@@ -699,8 +699,6 @@
         scene.className = 'bond-scene';
 
         scene.innerHTML = `
-            <div class="group-pill">${q.base} ile Çıkarma</div>
-
             <div class="equation-card">
                 <div class="node-operand node-base">${q.base}</div>
                 <div class="math-operator">−</div>
